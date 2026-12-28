@@ -66,7 +66,7 @@ pub fn run_mcp_server() -> Result<(), String> {
                 let mut caps = Json::obj();
                 caps.insert("tools", Json::obj());
                 let mut info = Json::obj();
-                info.insert("name", "bobby".into());
+                info.insert("name", "jackjester".into());
                 info.insert("version", env!("CARGO_PKG_VERSION").into());
                 let mut res = Json::obj();
                 res.insert("protocolVersion", "2024-11-05".into());
@@ -980,17 +980,17 @@ fn dispatch_tool(name: &str, args: &Json) -> Json {
 fn tool_definitions() -> Json {
     let mut t_spec = Json::obj();
     t_spec.insert("name", "bobby_spec".into());
-    t_spec.insert("description", "Return the complete Bobby 3D scene scripting syntax, primitives, CSG, materials, lighting, and camera reference.".into());
+    t_spec.insert("description", "Return the complete JackJester scene scripting syntax, primitives, CSG, materials, lighting, and camera reference.".into());
     t_spec.insert("inputSchema", schema_obj(&[], &[]));
 
     let mut t_check = Json::obj();
     t_check.insert("name", "bobby_check".into());
-    t_check.insert("description", "Validate a Bobby 3D scene script in milliseconds. Reports watertightness, open boundary edges, non-manifold edges, inverted normals, almost-touching gaps, overlapping parts, floating parts, and camera/lighting issues as structured JSON.".into());
+    t_check.insert("description", "Validate a JackJester scene script in milliseconds. Reports watertightness, open boundary edges, non-manifold edges, inverted normals, almost-touching gaps, overlapping parts, floating parts, and camera/lighting issues as structured JSON.".into());
     t_check.insert("inputSchema", schema_obj(&[("script", "string", "Bobby scene script source"), ("t", "number", "Optional animation time t in [0,1]")], &["script"]));
 
     let mut t_render = Json::obj();
     t_render.insert("name", "bobby_render".into());
-    t_render.insert("description", "Render a Bobby 3D scene in PathTrace, Shader, Wireframe (wire_only alpha or solid_overlay, see-through back edges), or X-Ray mode (with seamless X-Ray Envelope presets: soft_fade, sequential_scan, cascading_xray, continuous_pulse) up to 4K/8K tiled with RGBA transparency, per-triangle FX, and camera selection.".into());
+    t_render.insert("description", "Render a JackJester scene in PathTrace, Shader, Wireframe (wire_only alpha or solid_overlay, see-through back edges), or X-Ray mode (with seamless X-Ray Envelope presets: soft_fade, sequential_scan, cascading_xray, continuous_pulse) up to 4K/8K tiled with RGBA transparency, per-triangle FX, and camera selection.".into());
     t_render.insert("inputSchema", schema_obj(&[
         ("script", "string", "Bobby scene script source"),
         ("output_path", "string", "Optional file path to save the rendered PNG"),
@@ -1016,7 +1016,7 @@ fn tool_definitions() -> Json {
 
     let mut t_export = Json::obj();
     t_export.insert("name", "bobby_export".into());
-    t_export.insert("description", "Export a Bobby 3D scene script to .glb (glTF 2.0), .stl, .obj (+ .mtl), or .3mf for Blender, 3D printing, or game engines.".into());
+    t_export.insert("description", "Export a JackJester scene script to .glb (glTF 2.0), .stl, .obj (+ .mtl), or .3mf for Blender, 3D printing, or game engines.".into());
     t_export.insert("inputSchema", schema_obj(&[
         ("script", "string", "Bobby scene script source"),
         ("output_path", "string", "Output file path ending in .glb, .stl, .obj, or .3mf"),
@@ -1025,7 +1025,7 @@ fn tool_definitions() -> Json {
 
     let mut t_anim = Json::obj();
     t_anim.insert("name", "bobby_animate".into());
-    t_anim.insert("description", "Render an animated GIF from a Bobby 3D scene script using the built-in `t` (0..1) animation variable.".into());
+    t_anim.insert("description", "Render an animated GIF from a JackJester scene script using the built-in `t` (0..1) animation variable.".into());
     t_anim.insert("inputSchema", schema_obj(&[
         ("script", "string", "Bobby scene script source"),
         ("output_path", "string", "Output .gif file path"),

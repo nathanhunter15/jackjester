@@ -2,7 +2,7 @@
 name = "bobby"
 version = "0.1.0"
 edition = "2021"
-description = "Tiny, dependency-free, AI-driven 3D modeling, validation, export, and path-tracing tool"
+description = "JackJester — standalone, dependency-free AI-driven 3D modeling, CAD, motion FX & path-tracing studio"
 
 [[bin]]
 name = "bobby"

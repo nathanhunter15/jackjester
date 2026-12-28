@@ -43,7 +43,7 @@ use crate::render::{render_scene, render_scene_hdr, RenderOptions};
 use crate::script::eval_script_at;
 use crate::server::{run_server, ServerConfig};
 
-pub const SPEC_TEXT: &str = r##"BOBBY 3D — SCENE SCRIPT SPECIFICATION (Z-up, right-handed, meters)
+pub const SPEC_TEXT: &str = r##"JACKJESTER — SCENE SCRIPT SPECIFICATION (Z-up, right-handed, meters)
 
 STATEMENTS
   let x = <expr>                        Bind scalar, list, shape, or material (not added to scene)
@@ -112,7 +112,7 @@ ANIMATION & MATH
 
 fn print_usage() {
     eprintln!(
-        r#"bobby {} — Tiny standalone AI-driven 3D modeling & path-tracing engine
+        r#"JackJester (bobby {}) — Standalone AI-driven 3D modeling, CAD, motion FX & rendering studio
 
 USAGE:
   bobby check      <scene.bobby> [--json] [--t <0..1>]
