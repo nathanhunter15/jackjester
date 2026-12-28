@@ -1,0 +1,44 @@
+# Photoreal Studio Still Life:
+# Crystal goblet (lathe), polished gold torus, CSG marble pedestal, emerald glass orb,
+# glazed terracotta ceramic vase, copper sphere, softbox lights, and Depth of Field.
+
+env studio(intensity=0.72, warmth=0.25)
+
+# Warm key softbox + cool rim softbox
+light area(pos=[0.95, -0.85, 1.05], target=[0.0, 0.0, 0.14], size=[0.55, 0.55], power=26, color="#ffefd6")
+light area(pos=[-0.85, 0.75, 0.90], target=[0.0, 0.0, 0.14], size=[0.70, 0.35], power=18, color="#cfe4ff")
+
+camera(pos=[0.46, -0.78, 0.35], target=[0.0, 0.0, 0.145], fov=36, aperture=0.009, focus=0.92)
+render(width=800, height=600, spp=64, bounces=8, denoise=true, exposure=0.95)
+
+# Dark satin studio tabletop
+part floor = plane(8, 8) | mat(color="#15171d", roughness=0.34, clearcoat=0.18, clearcoat_roughness=0.22)
+
+# CSG-carved marble pedestal with circular recess
+let recess = cylinder(0.068, 0.04, segs=40) | move(0, 0, 0.048)
+part pedestal = box(0.28, 0.24, 0.048, bevel=0.006, segs=4) | ground() | cut(recess) | mat(preset="marble", color="#dcd9d2", color2="#555b66", tex="marble", tex_scale=11.0, roughness=0.16, clearcoat=0.6)
+
+# Smooth lathe-revolved crystal goblet sitting inside the pedestal recess
+part goblet = lathe(points=[
+    [0.0, 0.0], [0.052, 0.0], [0.052, 0.005], [0.046, 0.009],
+    [0.014, 0.015], [0.009, 0.032], [0.0085, 0.082], [0.013, 0.098],
+    [0.036, 0.114], [0.056, 0.138], [0.066, 0.172], [0.068, 0.212], [0.063, 0.248],
+    [0.058, 0.248], [0.062, 0.212], [0.060, 0.174], [0.050, 0.142],
+    [0.031, 0.119], [0.010, 0.106], [0.0, 0.104]
+], segs=56) | align_z(0.028) | glass(ior=1.54, roughness=0.010)
+
+# Polished gold torus leaning on the tabletop to the right
+part gold_ring = torus(0.068, 0.019, segs=56, tube_segs=28) | rot(72, 0, -28) | ground() | move(0.245, -0.04, 0) | gold(roughness=0.10)
+
+# Emerald glass sphere resting in front-left
+part emerald_orb = sphere(0.048, segs=48) | ground() | move(-0.215, -0.09, 0) | emerald_glass
+
+# Glazed terracotta ceramic vase & copper accent sphere in background (softly blurred by DoF!)
+part ceramic_vase = lathe(points=[
+    [0.0, 0.0], [0.046, 0.0], [0.058, 0.028], [0.069, 0.072], [0.070, 0.118],
+    [0.062, 0.158], [0.046, 0.192], [0.036, 0.216], [0.041, 0.238], [0.043, 0.244],
+    [0.037, 0.244], [0.034, 0.220], [0.039, 0.192], [0.052, 0.148],
+    [0.042, 0.022], [0.0, 0.020]
+], segs=52) | ground() | move(-0.24, 0.22, 0) | mat(color="#b85035", roughness=0.20, clearcoat=0.88, clearcoat_roughness=0.05)
+
+part copper_sphere = sphere(0.055, segs=44) | ground() | move(0.24, 0.24, 0) | copper(roughness=0.13)

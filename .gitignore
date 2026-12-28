@@ -1,0 +1,10 @@
+/target/
+/JackJester.app/
+/output/
+
+.DS_Store
+**/.DS_Store
+._*
+**/._*
+
+**/*.rs.bk

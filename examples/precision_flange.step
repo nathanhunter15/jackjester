@@ -1,0 +1,159 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('Precision Machined Flange Plate with Ø24mm Bore (100x60x15 mm)'),'2;1');
+FILE_NAME('precision_flange.step','2026-12-26T00:00:00',('BOB Studio'),('Apple Silicon CAD'),'BOB CAD Writer','BOB 3D','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
+ENDSEC;
+DATA;
+#1 = PRODUCT('Precision_Flange_100x60x15','Precision_Flange_100x60x15','',(#2));
+#2 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+
+/* 8 Outer Box Corners: 100 x 60 x 15 mm (centered in XY, Z = 0..15 mm) */
+#10 = CARTESIAN_POINT('',(-50.0,-30.0,0.0));
+#11 = CARTESIAN_POINT('',( 50.0,-30.0,0.0));
+#12 = CARTESIAN_POINT('',( 50.0, 30.0,0.0));
+#13 = CARTESIAN_POINT('',(-50.0, 30.0,0.0));
+#14 = CARTESIAN_POINT('',(-50.0,-30.0,15.0));
+#15 = CARTESIAN_POINT('',( 50.0,-30.0,15.0));
+#16 = CARTESIAN_POINT('',( 50.0, 30.0,15.0));
+#17 = CARTESIAN_POINT('',(-50.0, 30.0,15.0));
+
+/* Bore seam vertices (Ø24.000 mm -> R=12.000 mm at origin) */
+#18 = CARTESIAN_POINT('',(12.0,0.0,0.0));
+#19 = CARTESIAN_POINT('',(12.0,0.0,15.0));
+
+#20 = VERTEX_POINT('',#10);
+#21 = VERTEX_POINT('',#11);
+#22 = VERTEX_POINT('',#12);
+#23 = VERTEX_POINT('',#13);
+#24 = VERTEX_POINT('',#14);
+#25 = VERTEX_POINT('',#15);
+#26 = VERTEX_POINT('',#16);
+#27 = VERTEX_POINT('',#17);
+#28 = VERTEX_POINT('',#18);
+#29 = VERTEX_POINT('',#19);
+
+/* Directions & Axes */
+#30 = DIRECTION('',(0.0,0.0,1.0));
+#31 = DIRECTION('',(1.0,0.0,0.0));
+#32 = DIRECTION('',(0.0,1.0,0.0));
+#33 = DIRECTION('',(0.0,0.0,-1.0));
+#34 = DIRECTION('',(-1.0,0.0,0.0));
+#35 = DIRECTION('',(0.0,-1.0,0.0));
+
+#40 = CARTESIAN_POINT('',(0.0,0.0,0.0));
+#41 = CARTESIAN_POINT('',(0.0,0.0,15.0));
+#42 = AXIS2_PLACEMENT_3D('',#40,#30,#31);
+#43 = AXIS2_PLACEMENT_3D('',#41,#30,#31);
+#44 = AXIS2_PLACEMENT_3D('',#10,#35,#31);
+#45 = AXIS2_PLACEMENT_3D('',#12,#32,#34);
+#46 = AXIS2_PLACEMENT_3D('',#10,#34,#35);
+#47 = AXIS2_PLACEMENT_3D('',#11,#31,#32);
+
+/* Curves */
+#50 = LINE('',#10,#31);
+#51 = CIRCLE('',#42,12.0);
+#52 = CIRCLE('',#43,12.0);
+
+/* Outer Edges */
+#60 = EDGE_CURVE('',#20,#21,#50,.T.);
+#61 = EDGE_CURVE('',#21,#22,#50,.T.);
+#62 = EDGE_CURVE('',#22,#23,#50,.T.);
+#63 = EDGE_CURVE('',#23,#20,#50,.T.);
+
+#64 = EDGE_CURVE('',#24,#25,#50,.T.);
+#65 = EDGE_CURVE('',#25,#26,#50,.T.);
+#66 = EDGE_CURVE('',#26,#27,#50,.T.);
+#67 = EDGE_CURVE('',#27,#24,#50,.T.);
+
+#68 = EDGE_CURVE('',#20,#24,#50,.T.);
+#69 = EDGE_CURVE('',#21,#25,#50,.T.);
+#70 = EDGE_CURVE('',#22,#26,#50,.T.);
+#71 = EDGE_CURVE('',#23,#27,#50,.T.);
+
+/* Circular Bore Edges */
+#72 = EDGE_CURVE('',#28,#28,#51,.T.);
+#73 = EDGE_CURVE('',#29,#29,#52,.T.);
+
+/* Surfaces */
+#80 = PLANE('',#42);
+#81 = PLANE('',#43);
+#82 = PLANE('',#44);
+#83 = PLANE('',#45);
+#84 = PLANE('',#46);
+#85 = PLANE('',#47);
+#86 = CYLINDRICAL_SURFACE('',#42,12.0);
+
+/* Bottom Face (Z=0, normal -Z) with Ø24mm hole */
+#100 = ORIENTED_EDGE('',*,*,#60,.F.);
+#101 = ORIENTED_EDGE('',*,*,#63,.F.);
+#102 = ORIENTED_EDGE('',*,*,#62,.F.);
+#103 = ORIENTED_EDGE('',*,*,#61,.F.);
+#104 = EDGE_LOOP('',(#100,#101,#102,#103));
+#105 = FACE_OUTER_BOUND('',#104,.T.);
+#106 = ORIENTED_EDGE('',*,*,#72,.T.);
+#107 = EDGE_LOOP('',(#106));
+#108 = FACE_BOUND('',#107,.T.);
+#109 = ADVANCED_FACE('Bottom_Face',(#105,#108),#80,.F.);
+
+/* Top Face (Z=15, normal +Z) with Ø24mm hole */
+#110 = ORIENTED_EDGE('',*,*,#64,.T.);
+#111 = ORIENTED_EDGE('',*,*,#65,.T.);
+#112 = ORIENTED_EDGE('',*,*,#66,.T.);
+#113 = ORIENTED_EDGE('',*,*,#67,.T.);
+#114 = EDGE_LOOP('',(#110,#111,#112,#113));
+#115 = FACE_OUTER_BOUND('',#114,.T.);
+#116 = ORIENTED_EDGE('',*,*,#73,.F.);
+#117 = EDGE_LOOP('',(#116));
+#118 = FACE_BOUND('',#117,.T.);
+#119 = ADVANCED_FACE('Top_Face',(#115,#118),#81,.T.);
+
+/* Front Face (Y=-30) */
+#120 = ORIENTED_EDGE('',*,*,#60,.T.);
+#121 = ORIENTED_EDGE('',*,*,#69,.T.);
+#122 = ORIENTED_EDGE('',*,*,#64,.F.);
+#123 = ORIENTED_EDGE('',*,*,#68,.F.);
+#124 = EDGE_LOOP('',(#120,#121,#122,#123));
+#125 = FACE_OUTER_BOUND('',#124,.T.);
+#126 = ADVANCED_FACE('Front_Face',(#125),#82,.T.);
+
+/* Back Face (Y=+30) */
+#130 = ORIENTED_EDGE('',*,*,#62,.T.);
+#131 = ORIENTED_EDGE('',*,*,#71,.T.);
+#132 = ORIENTED_EDGE('',*,*,#66,.F.);
+#133 = ORIENTED_EDGE('',*,*,#70,.F.);
+#134 = EDGE_LOOP('',(#130,#131,#132,#133));
+#135 = FACE_OUTER_BOUND('',#134,.T.);
+#136 = ADVANCED_FACE('Back_Face',(#135),#83,.T.);
+
+/* Left Face (X=-50) */
+#140 = ORIENTED_EDGE('',*,*,#63,.T.);
+#141 = ORIENTED_EDGE('',*,*,#68,.T.);
+#142 = ORIENTED_EDGE('',*,*,#67,.F.);
+#143 = ORIENTED_EDGE('',*,*,#71,.F.);
+#144 = EDGE_LOOP('',(#140,#141,#142,#143));
+#145 = FACE_OUTER_BOUND('',#144,.T.);
+#146 = ADVANCED_FACE('Left_Face',(#145),#84,.T.);
+
+/* Right Face (X=+50) */
+#150 = ORIENTED_EDGE('',*,*,#61,.T.);
+#151 = ORIENTED_EDGE('',*,*,#70,.T.);
+#152 = ORIENTED_EDGE('',*,*,#65,.F.);
+#153 = ORIENTED_EDGE('',*,*,#69,.F.);
+#154 = EDGE_LOOP('',(#150,#151,#152,#153));
+#155 = FACE_OUTER_BOUND('',#154,.T.);
+#156 = ADVANCED_FACE('Right_Face',(#155),#85,.T.);
+
+/* Central Cylindrical Bore (Ø24.000 mm x 15.000 mm, inward normal .F.) */
+#160 = ORIENTED_EDGE('',*,*,#72,.T.);
+#161 = EDGE_LOOP('',(#160));
+#162 = FACE_OUTER_BOUND('',#161,.T.);
+#163 = ORIENTED_EDGE('',*,*,#73,.T.);
+#164 = EDGE_LOOP('',(#163));
+#165 = FACE_BOUND('',#164,.T.);
+#166 = ADVANCED_FACE('Central_Bore_24mm',(#162,#165),#86,.F.);
+
+#200 = CLOSED_SHELL('',(#109,#119,#126,#136,#146,#156,#166));
+#201 = MANIFOLD_SOLID_BREP('Precision_Flange_100x60x15',#200);
+ENDSEC;
+END-ISO-10303-21;

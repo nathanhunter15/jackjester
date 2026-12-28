@@ -1,0 +1,22 @@
+scene("Cybernetic Glass Sculpture")
+env studio(intensity=0.85, warmth=0.15)
+camera(position=(5.6, -6.8, 4.0), target=(0, 0, 1.9), focal_length=42, fstop=2.8)
+render(resolution=(800, 600), spp=48, denoise=true)
+animate(frames=36, fps=24)
+
+material("chrome", metallic=1.0, roughness=0.08, color="#e8eef5")
+material("glass", transmission=1.0, ior=1.48, roughness=0.015, color="#f4fbff")
+material("amber", transmission=1.0, ior=1.52, roughness=0.02, absorption=(0.25, 1.2, 3.6))
+
+light("key", type="area", position=(4.5, -4.0, 6.5), target=(0, 0, 1.9), size=(3.0, 3.0), power=950, color="#fff2de")
+light("rim", type="spot", position=(-5.0, 4.5, 5.2), target=(0, 0, 1.9), power=1200, angle=38, color="#8ec5ff")
+
+part floor = plane(18, 18) | mat(color="#151820", roughness=0.30, clearcoat=0.25)
+part base = cylinder(1.35, 0.24, segs=64) | ground() | marble
+
+sphere("core", radius=0.88, material="chrome", position=(0, 0, 2.05 + 0.12 * sin(t * tau)))
+
+group("orbital_rings", position=(0, 0, 2.05)) {
+  part outer_ring = torus(1.85, 0.085, segs=64, tube_segs=28) | rot(68, 15, t * 360) | glass
+  part inner_ring = torus(1.38, 0.065, segs=56, tube_segs=24) | rot(-58, 22, -t * 360) | amber
+}

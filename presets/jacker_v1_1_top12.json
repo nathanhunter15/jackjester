@@ -1,0 +1,33 @@
+{
+  "name": "jacker_v1_1_top12",
+  "description": "Jacker v1.1 Kinetic Triangle 12-Shape Top View (exact 1:1 CAD: 290mm pivot L, 11mm tab R, 559.63mm concave R, 5.2mm plate, no cloner)",
+  "part_name": "plate_b0",
+  "script_source": "scene(\"Jacker v1.1 \u2014 12-Shape Kinetic Rosette (Top View)\")\n\n# Exact 1:1 CAD dimensions from Jacker_v1.1.FCStd & A3 Blueprint:\n# Pivot L = 290.0 mm | H = 251.15 mm | Tab R = 11.0 mm | Concave R_arc = 559.63 mm (dip 7.73 mm)\n# Overall single plate = 312.00 x 273.15 mm | Plate thickness = 5.20 mm | 12 explicit shapes (no cloner)\nparam(\"thickness\", 0.0052, min=0.002, max=0.025, step=0.0005, unit=\"m\")\nparam(\"bevel_r\",   0.0008, min=0.000, max=0.003, step=0.0002, unit=\"m\")\nparam(\"layer_gap\", 0.0031, min=0.002, max=0.020, step=0.0005, unit=\"m\")\n\n# ==================== TOP VIEW CAMERA & STUDIO LIGHTING ====================\nenv studio(intensity=0.58, warmth=0.06)\nlight(\"top_key\",  type=\"area\", position=(0.35, -0.45, 1.45), target=(0, 0, 0), size=(0.85, 0.85), power=26, color=\"#ffffff\")\nlight(\"side_rim\", type=\"area\", position=(-0.80, 0.65, 0.85), target=(0, 0, 0), size=(0.8, 0.5), power=20, color=\"#dff6ff\")\n\n# Default Top View (exact 1:1 Orthographic CAD projection + Perspective Top View)\ncamera top(position=(0.0, -0.0001, 1.40), target=(0.0, 0.0, 0.0), projection=\"ortho\", ortho_scale=1.14)\ncamera top_persp(position=(0.0, -0.0001, 1.65), target=(0.0, 0.0, 0.0), focal_length=50)\n\nrender(resolution=(1000, 1000), spp=48, bounces=6, denoise=true, exposure=1.0, transparent=true, alpha_mode=\"straight\")\nanimate(frames=36, fps=24)\n\n# ==================== MATERIALS ====================\nmat plate_front = mat(color=\"#0cb342\", metallic=0.15, roughness=0.28, clearcoat=0.45, clearcoat_roughness=0.10)\nmat plate_back  = mat(color=\"#3de878\", metallic=0.10, roughness=0.32, transmission=0.35, ior=1.49, clearcoat=0.35)\n\n# ==================== EXACT 1:1 KINETIC TRIANGLE CONTOUR ====================\nlet jacker_pts = [[0.01061,0.17033], [0.00950,0.17297], [0.00776,0.17523], [0.00548,0.17697], [0.00284,0.17806], [0.00000,0.17843], [-0.00284,0.17806], [-0.00548,0.17697], [-0.00776,0.17523], [-0.00950,0.17297], [-0.01061,0.17033], [-0.01563,0.15307], [-0.02119,0.13598], [-0.02730,0.11908], [-0.03395,0.10239], [-0.04114,0.08591], [-0.04884,0.06968], [-0.05707,0.05370], [-0.06581,0.03799], [-0.07504,0.02258], [-0.08477,0.00746], [-0.09497,-0.00733], [-0.10565,-0.02179], [-0.11678,-0.03590], [-0.12836,-0.04964], [-0.14038,-0.06300], [-0.15282,-0.07598], [-0.15455,-0.07825], [-0.15563,-0.08090], [-0.15600,-0.08374], [-0.15562,-0.08657], [-0.15453,-0.08922], [-0.15279,-0.09149], [-0.15052,-0.09323], [-0.14788,-0.09433], [-0.14504,-0.09472], [-0.14220,-0.09435], [-0.12475,-0.09007], [-0.10717,-0.08634], [-0.08948,-0.08319], [-0.07169,-0.08060], [-0.05383,-0.07858], [-0.03592,-0.07714], [-0.01797,-0.07627], [-0.00000,-0.07599], [0.01797,-0.07627], [0.03592,-0.07714], [0.05383,-0.07858], [0.07169,-0.08060], [0.08948,-0.08319], [0.10717,-0.08634], [0.12475,-0.09007], [0.14220,-0.09435], [0.14504,-0.09472], [0.14788,-0.09433], [0.15052,-0.09323], [0.15279,-0.09149], [0.15453,-0.08922], [0.15562,-0.08657], [0.15600,-0.08374], [0.15563,-0.08090], [0.15455,-0.07825], [0.15282,-0.07598], [0.14038,-0.06300], [0.12836,-0.04964], [0.11678,-0.03590], [0.10565,-0.02179], [0.09497,-0.00733], [0.08477,0.00746], [0.07504,0.02258], [0.06581,0.03799], [0.05707,0.05370], [0.04884,0.06968], [0.04114,0.08591], [0.03395,0.10239], [0.02730,0.11908], [0.02119,0.13598], [0.01563,0.15307]]\nlet jacker_plate = extrude(points=jacker_pts, h=thickness, bevel=bevel_r, segs=2)\n\n# ==================== 12 INDIVIDUAL SHAPES (6 BACK + 6 FRONT, NO CLONER) ====================\npart plate_a0 = jacker_plate | rot_z(348.040) | move(0.249008, 0.000000, -layer_gap) | plate_back\npart plate_a1 = jacker_plate | rot_z(48.040) | move(0.124504, 0.215647, -layer_gap) | plate_back\npart plate_a2 = jacker_plate | rot_z(108.040) | move(-0.124504, 0.215647, -layer_gap) | plate_back\npart plate_a3 = jacker_plate | rot_z(168.040) | move(-0.249008, 0.000000, -layer_gap) | plate_back\npart plate_a4 = jacker_plate | rot_z(228.040) | move(-0.124504, -0.215647, -layer_gap) | plate_back\npart plate_a5 = jacker_plate | rot_z(288.040) | move(0.124504, -0.215647, -layer_gap) | plate_back\n\npart plate_b0 = jacker_plate | rot_z(191.960) | move(0.249008, 0.000000,  layer_gap) | plate_front\npart plate_b1 = jacker_plate | rot_z(251.960) | move(0.124504, 0.215647,  layer_gap) | plate_front\npart plate_b2 = jacker_plate | rot_z(311.960) | move(-0.124504, 0.215647,  layer_gap) | plate_front\npart plate_b3 = jacker_plate | rot_z(11.960) | move(-0.249008, 0.000000,  layer_gap) | plate_front\npart plate_b4 = jacker_plate | rot_z(71.960) | move(-0.124504, -0.215647,  layer_gap) | plate_front\npart plate_b5 = jacker_plate | rot_z(131.960) | move(0.124504, -0.215647,  layer_gap) | plate_front\n",
+  "part_snippet": "part jacker_tile = jacker_plate | plate_front",
+  "material": "plate_front",
+  "render_mode": "shader",
+  "shader_config": {},
+  "tri_fx": {
+    "target_part": "all",
+    "behavior": "none",
+    "seed": 42,
+    "pct": 1.0,
+    "angle_min": 15.0,
+    "angle_max": 180.0,
+    "speed_min": 1.0,
+    "speed_max": 2.0,
+    "axis": "xyz",
+    "pivot": "centroid",
+    "spacing": 0.05,
+    "intensity": 0.0,
+    "phase": 0.0,
+    "seamless": true,
+    "overrides": []
+  },
+  "default_render": {
+    "width": 1000,
+    "height": 1000,
+    "spp": 48,
+    "transparent": true
+  }
+}

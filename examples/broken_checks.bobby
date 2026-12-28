@@ -1,0 +1,20 @@
+# Intentionally broken scene to demonstrate Bobby's AI-friendly validation checks:
+# 1) Open (non-watertight) custom mesh
+# 2) Two blocks that almost touch (2 mm hairline gap)
+# 3) A sphere hovering 5 mm above the floor (floating)
+# 4) Two overlapping cylinders
+
+part floor = plane(2, 2) | matte
+
+part open_lid = mesh(
+    verts=[[0, 0, 0.01], [0.1, 0, 0.01], [0.1, 0.1, 0.01], [0, 0.1, 0.01], [0.05, 0.05, 0.12]],
+    faces=[[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]
+) | move(-0.25, 0, 0)
+
+part left_block = box(0.10, 0.10, 0.10) | ground() | move(0.0, 0, 0)
+part right_block = box(0.10, 0.10, 0.10) | ground() | move(0.102, 0, 0)
+
+part hovering_ball = sphere(0.04) | move(0.28, 0, 0.045)
+
+part peg_a = cylinder(0.03, 0.12) | ground() | move(-0.08, 0.20, 0)
+part peg_b = cylinder(0.03, 0.12) | ground() | move(-0.04, 0.20, 0)

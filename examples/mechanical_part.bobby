@@ -1,0 +1,28 @@
+# 3D-Printable Mechanical Mounting Bracket (Watertight CSG Solid)
+# Demonstrates bevels, concave polygon extrusion, CSG union & oversized through-hole cuts.
+
+env studio(intensity=0.9)
+light area(pos=[0.5, -0.6, 0.7], target=[0, 0, 0.04], size=[0.4, 0.4], power=24)
+camera(pos=[0.24, -0.32, 0.22], target=[0.0, 0.0, 0.035], fov=36)
+render(width=720, height=540, spp=48, denoise=true)
+
+part floor = plane(2, 2) | mat(color="#24272f", roughness=0.6)
+
+# Base flange with 4 mounting bolt holes
+let flange = box(0.14, 0.09, 0.016, bevel=0.002, segs=2) | ground()
+let bolt_hole = cylinder(0.006, 0.04, segs=24)
+let h1 = bolt_hole | move(-0.052, -0.028, 0.008)
+let h2 = bolt_hole | move( 0.052, -0.028, 0.008)
+let h3 = bolt_hole | move(-0.052,  0.028, 0.008)
+let h4 = bolt_hole | move( 0.052,  0.028, 0.008)
+
+# Vertical bearing tower fused into flange with central shaft bore
+let tower = box(0.054, 0.054, 0.072) | align_z(0.012)
+let bore = cylinder(0.018, 0.09, segs=32) | rot_x(90) | move(0, 0, 0.052)
+let holes = merge(h1, h2, h3, h4)
+
+part bracket = flange
+    | union(tower)
+    | cut(holes)
+    | cut(bore)
+    | steel(roughness=0.22)

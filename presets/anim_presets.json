@@ -1,0 +1,196 @@
+[
+  {
+    "created_at": 1798267936,
+    "data": {
+      "fx": {
+        "cloner": {
+          "count": 4,
+          "enabled": false,
+          "mode": "radial",
+          "radius": 0.18,
+          "rot_offset_deg": 30,
+          "scale": 0.72,
+          "spacing": 0.16
+        },
+        "displacement": {
+          "amplitude": 0.025,
+          "enabled": false,
+          "intensity": 0.55,
+          "scale": 6,
+          "speed": 1
+        },
+        "echo": {
+          "count": 6,
+          "enabled": false,
+          "opacity_decay": 0.78,
+          "radial_spacing": 0,
+          "rot_step_deg": [0, 0, 12],
+          "scale_step": 0.9,
+          "z_spacing": -0.025
+        },
+        "enabled": true,
+        "explode": {
+          "enabled": false,
+          "intensity": 0.65,
+          "spacing": 0.09,
+          "speed": 1,
+          "spin_deg": 90
+        },
+        "glitch": {
+          "enabled": false,
+          "intensity": 0.6,
+          "jitter_amp": 0.035,
+          "slice_count": 8,
+          "speed": 3
+        },
+        "intensity": 0.9,
+        "morph": {
+          "enabled": false,
+          "intensity": 0.55,
+          "speed": 1,
+          "target": "vortex"
+        },
+        "preset_name": "X-Ray Pulse",
+        "pulse": {
+          "enabled": true,
+          "glow_amp": 1.1,
+          "intensity": 0.8,
+          "rot_amp": 12,
+          "scale_amp": 0.14,
+          "speed": 2
+        },
+        "seamless": true,
+        "seed": 9158,
+        "speed": 1,
+        "trail": {
+          "count": 6,
+          "enabled": true,
+          "opacity_decay": 0.75,
+          "rot_lag_deg": 10,
+          "scale_decay": 0.95,
+          "time_step": 0.03
+        },
+        "twist": {
+          "angle_deg": 90,
+          "axis": "z",
+          "enabled": false,
+          "intensity": 0.65,
+          "speed": 1
+        },
+        "wave": {
+          "amplitude": 0.045,
+          "enabled": false,
+          "intensity": 0.65,
+          "mode": "radial",
+          "speed": 1,
+          "wavelength": 4
+        },
+        "wobble": {
+          "enabled": false,
+          "frequency": 2,
+          "intensity": 0.45,
+          "phase": 0,
+          "speed": 1
+        }
+      },
+      "precRot": {
+        "deg_per_sec": 90,
+        "direction": 1,
+        "duration_sec": 4,
+        "easing": "smoothstep",
+        "en_x": false,
+        "en_y": false,
+        "en_z": true,
+        "enabled": false,
+        "formula": "sine_harmonic",
+        "fps": 30,
+        "frequency": 1,
+        "intensity": 1,
+        "loop_duration_sec": 4,
+        "name": "Precision Anchor",
+        "neighbor_coupling": 0.5,
+        "pattern": "seeded_harmonic",
+        "phase_offset": 0,
+        "phase_variation": 0.55,
+        "pivot_offset": [0, 0, 0],
+        "rpm": 15,
+        "scope": "auto",
+        "seamless": true,
+        "seed": 42,
+        "selection_pct": 1,
+        "speed_unit": "rpm",
+        "start_angle_deg": 0,
+        "tri_speed_spread": 0.35,
+        "x_deg": 0,
+        "y_deg": 0,
+        "z_deg": 360
+      },
+      "style": {
+        "anim_speed": 1,
+        "color1": "#ff007f",
+        "color2": "#00e5ff",
+        "distortion": 0.35,
+        "emission": 1.45,
+        "glow": 1.8,
+        "noise_scale": 6,
+        "opacity": 0.95,
+        "shader_style": "cyber_grid",
+        "show_vertices": true,
+        "wire_color": "#ff4da6",
+        "wire_density": 1,
+        "wire_fill_opacity": 0.14,
+        "wire_opacity": 0.95,
+        "wire_thickness": 0.06,
+        "xray_color": "#00e5ff",
+        "xray_edge_color": "#ff007f",
+        "xray_edge_power": 2.2,
+        "xray_opacity": 0.55,
+        "xray_scan_density": 18,
+        "xray_solid_mix": 0.16,
+        "xray_wire_overlay": true
+      },
+      "tlRot": {
+        "active": false,
+        "advOpen": false,
+        "dir": 1,
+        "duration": 10,
+        "enX": true,
+        "enY": false,
+        "enZ": true,
+        "fps": 30,
+        "loop": true,
+        "motion": "continuous",
+        "pattern": "planetary_counter",
+        "phaseStep": 0.083,
+        "showAnchors": true,
+        "speed": 0.5,
+        "target": "triangles",
+        "timeSec": 2.5,
+        "x": 180,
+        "y": 0,
+        "z": 90
+      },
+      "triFx": {
+        "angle_max": 180,
+        "angle_min": 15,
+        "axis": "xyz",
+        "behavior": "none",
+        "intensity": 0,
+        "overrides": [],
+        "pct": 1,
+        "phase": 0,
+        "pivot": "centroid",
+        "seamless": true,
+        "seed": 42,
+        "spacing": 0.05,
+        "speed_max": 2,
+        "speed_min": 1,
+        "target_part": "all"
+      },
+      "viewMode": "shader"
+    },
+    "id": "custom_experimental_echo",
+    "name": "Experimental Echo",
+    "protected": false
+  }
+]

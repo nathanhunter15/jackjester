@@ -1,0 +1,26 @@
+# Animated Turntable Sculpture using built-in `t` (0..1)
+env studio(intensity=1.0)
+light area(pos=[0.8, -0.8, 1.0], target=[0, 0, 0.14], size=[0.5, 0.5], power=36, color="#fff5e6")
+camera(pos=[0.42, -0.62, 0.32], target=[0, 0, 0.13], fov=38)
+render(width=360, height=270, spp=20, denoise=true)
+animate(frames=24, fps=16)
+
+let angle = t * 360
+let bob_z = 0.015 * sin(t * tau)
+
+part floor = plane(4, 4) | mat(color="#1d2028", roughness=0.35)
+part plinth = cylinder(0.14, 0.025, segs=48) | ground() | marble
+
+# Rotating pierced gold cube + floating glass core
+let cube_body = box(0.13, 0.13, 0.13, bevel=0.012, segs=3)
+let cut_x = cylinder(0.042, 0.18, segs=28) | rot_y(90)
+let cut_y = cylinder(0.042, 0.18, segs=28) | rot_x(90)
+let cut_z = cylinder(0.042, 0.18, segs=28)
+
+part sculpture = cube_body
+    | cut(cut_x) | cut(cut_y) | cut(cut_z)
+    | rot(0, 0, angle)
+    | move(0, 0, 0.14 + bob_z)
+    | gold(roughness=0.14)
+
+part core = sphere(0.036, segs=32) | move(0, 0, 0.14 + bob_z) | amber_glass

@@ -1,0 +1,115 @@
+scene("Kinetic Hexa-Star Rosette 3D")
+
+# ==================== ADJUSTABLE DESIGN PARAMETERS ====================
+let depth = 0.026             # Foreground anodized tile extrusion depth (m)
+let bevel_r = 0.0045          # Refined edge bevel radius (m)
+let back_depth = 0.018        # Back-layer translucent tile depth (m)
+let layer_gap = 0.026         # Vertical separation between foreground & back layers (m)
+
+# Animated Inner Contour Pathways (strictly periodic over t in [0, 1))
+let line_density = 11.0       # Spatial frequency of travelling energy pulses
+let line_thickness = 0.28     # Pulse line thickness
+let line_speed = 2.0          # Integer speed => 100% seamless loop!
+let line_glow = 7.5           # Emissive glow intensity
+let spin_deg = t * 60.0       # Exact 60 deg = 360/6 symmetry => zero-jump infinite loop!
+let breathe = 0.85 + 0.30 * sin(t * tau)
+
+# ==================== LIGHTING, ENVIRONMENT & CAMERA ====================
+env studio(intensity=0.42, warmth=0.05)
+
+# Cinematic key + grazing emerald-tinted rim lights to sculpt the beveled 3D extrusion depth
+light("key_softbox", type="area", position=(0.55, -0.65, 0.78), target=(0, 0, 0.02), size=(0.55, 0.55), power=26, color="#f2fff8")
+light("rim_cool",    type="area", position=(-0.65, 0.58, 0.52), target=(0, 0, 0.02), size=(0.65, 0.32), power=22, color="#78ffd2")
+light("accent_warm", type="spot", position=(0.35, 0.60, 0.55),  target=(0, 0, 0.01), power=28, angle=42, color="#ffe8c8")
+
+camera(position=(0.28, -0.56, 0.74), target=(0.0, 0.0, 0.0), focal_length=44, fstop=5.6)
+camera top(position=(0.0, -0.001, 0.96), target=(0.0, 0.0, 0.0), focal_length=45)
+render(resolution=(800, 800), spp=64, bounces=8, denoise=true, exposure=1.05)
+animate(frames=36, fps=24)
+
+# ==================== LAYERED MATERIALS ====================
+# Dark brushed anodized titanium-emerald alloy for foreground tiles
+mat anodized_body = mat(
+  color="#111d1a", color2="#233d35",
+  metallic=0.92, roughness=0.22,
+  clearcoat=0.55, clearcoat_roughness=0.08,
+  tex="brushed", tex_scale=28.0
+)
+
+# Subtle brushed satin emerald-silver alloy for back interlocking layer (honoring translucent lighter green)
+mat back_glass = mat(
+  color="#52e896",
+  metallic=0.18, roughness=0.14,
+  transmission=0.72, ior=1.52,
+  absorption=(1.4, 0.15, 0.9),
+  clearcoat=0.75, clearcoat_roughness=0.04
+)
+
+# Precision machined titanium-gold pivot pins (matching vertex & center dots in original 2D design)
+mat pivot_metal = mat(color="#b8d9c8", metallic=1.0, roughness=0.12)
+
+# Animated glowing inner contour pathways (outer bright emerald pulse + inner cyan-mint counter-pulse)
+mat inner_glow_outer = mat(
+  color="#0a2618", line_color="#1eff78",
+  metallic=0.2, roughness=0.15,
+  tex="pulse", line_density=line_density, line_thickness=line_thickness,
+  line_speed=line_speed, glow=line_glow * breathe
+)
+
+mat inner_glow_core = mat(
+  color="#092422", line_color="#38ffe0",
+  metallic=0.2, roughness=0.15,
+  tex="pulse", line_density=line_density * 1.4, line_thickness=line_thickness,
+  line_speed=-line_speed, line_phase=0.25, glow=line_glow * 0.9 * breathe
+)
+
+mat back_glow = mat(
+  color="#0b2416", line_color="#5aff9a",
+  metallic=0.1, roughness=0.2,
+  tex="pulse", line_density=9.0, line_thickness=0.30,
+  line_speed=-1.0, glow=4.2 * breathe
+)
+
+# ==================== EXACT 2D CONTOUR DEFINITIONS ====================
+let tile_pts  = [[0.10680,-0.00492], [0.10857,-0.00274], [0.10920,0.00000], [0.10857,0.00274], [0.10680,0.00492], [0.08782,0.01205], [0.06924,0.01990], [0.05109,0.02846], [0.03335,0.03775], [0.01602,0.04775], [-0.00089,0.05847], [-0.01739,0.06991], [-0.03347,0.08207], [-0.04914,0.09495], [-0.05192,0.09539], [-0.05460,0.09457], [-0.05665,0.09266], [-0.05766,0.09003], [-0.05434,0.07003], [-0.05185,0.05002], [-0.05019,0.03001], [-0.04936,0.01000], [-0.04936,-0.01000], [-0.05019,-0.03001], [-0.05185,-0.05002], [-0.05434,-0.07003], [-0.05766,-0.09003], [-0.05665,-0.09266], [-0.05460,-0.09457], [-0.05192,-0.09539], [-0.04914,-0.09495], [-0.03347,-0.08207], [-0.01739,-0.06991], [-0.00089,-0.05847], [0.01602,-0.04775], [0.03335,-0.03775], [0.05109,-0.02846], [0.06924,-0.01990], [0.08782,-0.01205]]
+let path1_pts = [[0.07707,-0.00320], [0.07844,-0.00121], [0.07844,0.00121], [0.07707,0.00320], [0.06153,0.00886], [0.04640,0.01523], [0.03168,0.02230], [0.01737,0.03009], [0.00348,0.03859], [-0.01001,0.04780], [-0.02309,0.05771], [-0.03576,0.06834], [-0.03817,0.06854], [-0.04027,0.06733], [-0.04130,0.06514], [-0.03843,0.04886], [-0.03639,0.03257], [-0.03516,0.01629], [-0.03475,0.00000], [-0.03516,-0.01629], [-0.03639,-0.03257], [-0.03843,-0.04886], [-0.04130,-0.06514], [-0.04027,-0.06733], [-0.03817,-0.06854], [-0.03576,-0.06834], [-0.02309,-0.05771], [-0.01001,-0.04780], [0.00348,-0.03859], [0.01737,-0.03009], [0.03168,-0.02230], [0.04640,-0.01523], [0.06153,-0.00886]]
+let path2_pts = [[0.04673,-0.00270], [0.04805,0.00000], [0.04673,0.00270], [0.03598,0.00644], [0.02559,0.01079], [0.01555,0.01576], [0.00587,0.02135], [-0.00345,0.02756], [-0.01241,0.03438], [-0.02102,0.04182], [-0.02402,0.04161], [-0.02571,0.03912], [-0.02357,0.02794], [-0.02214,0.01676], [-0.02143,0.00559], [-0.02143,-0.00559], [-0.02214,-0.01676], [-0.02357,-0.02794], [-0.02571,-0.03912], [-0.02402,-0.04161], [-0.02102,-0.04182], [-0.01241,-0.03438], [-0.00345,-0.02756], [0.00587,-0.02135], [0.01555,-0.01576], [0.02559,-0.01079], [0.03598,-0.00644]]
+
+# Reusable extruded beveled star tile (single tile in local coords)
+let fg_tile_base = extrude(points=tile_pts, h=depth, bevel=bevel_r, segs=4)
+let bg_tile_base = extrude(points=tile_pts, h=back_depth, bevel=bevel_r * 0.75, segs=3)
+
+# Concentric inner contour pathways constrained strictly within each tile's top surface
+let fg_path1 = ribbon(points=path1_pts, width=0.0042, h=0.0032) | move(0, 0, depth * 0.5 - 0.0004)
+let fg_path2 = ribbon(points=path2_pts, width=0.0034, h=0.0030) | move(0, 0, depth * 0.5 - 0.0003)
+let bg_path1 = ribbon(points=path1_pts, width=0.0036, h=0.0026) | move(0, 0, back_depth * 0.5 - 0.0003)
+
+# Precision chamfered pivot pins at center + 3 vertex tips
+let pin_center = cylinder(0.0052, depth + 0.004, segs=24)
+let pin_tip0   = cylinder(0.0036, depth + 0.003, segs=20) | move(0.10202, 0.00000, 0)
+let pin_tip1   = cylinder(0.0036, depth + 0.003, segs=20) | move(-0.05101, 0.08836, 0)
+let pin_tip2   = cylinder(0.0036, depth + 0.003, segs=20) | move(-0.05101, -0.08836, 0)
+let tile_pins  = merge(pin_center, pin_tip0, pin_tip1, pin_tip2)
+
+# Clean dark obsidian projection-mapping / studio backdrop floor
+part backdrop = plane(4.0, 4.0) | move(0, 0, -0.055) | mat(color="#06080a", roughness=0.42, clearcoat=0.15, clearcoat_roughness=0.25)
+
+# ==================== 6-FOLD INTERLOCKED 3D ROSETTE ASSEMBLY ====================
+group("kinetic_rosette", rot=(0, 0, spin_deg)) {
+  for k in 0..6 {
+    let a_deg = k * 60.0
+    let a_rad = deg(a_deg)
+    let cx = 0.14880 * cos(a_rad)
+    let cy = 0.14880 * sin(a_rad)
+
+    # Layer 1: Foreground beveled anodized metallic star tile + animated inner contour lines + pivot pins
+    part fg_tile = fg_tile_base | rot_z(a_deg + -42.0) | move(cx, cy, layer_gap * 0.5) | anodized_body
+    part fg_lines_outer = fg_path1 | rot_z(a_deg + -42.0) | move(cx, cy, layer_gap * 0.5) | inner_glow_outer
+    part fg_lines_core  = fg_path2 | rot_z(a_deg + -42.0) | move(cx, cy, layer_gap * 0.5) | inner_glow_core
+    part fg_pins = tile_pins | rot_z(a_deg + -42.0) | move(cx, cy, layer_gap * 0.5) | pivot_metal
+
+    # Layer 2: Back-layer mirrored translucent emerald glass star tile + recessed counter-flowing light contour
+    part bg_tile = bg_tile_base | rot_z(a_deg - -42.0) | move(cx, cy, -layer_gap * 0.5) | back_glass
+    part bg_lines = bg_path1 | rot_z(a_deg - -42.0) | move(cx, cy, -layer_gap * 0.5) | back_glow
+  }
+}
